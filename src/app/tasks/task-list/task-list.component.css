@@ -1,0 +1,6 @@
+.add, .filters { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.filters .active { font-weight: bold; text-decoration: underline; }
+.tasks { list-style: none; padding: 0; }
+.tasks li { display: flex; gap: .5rem; align-items: center; padding: .25rem 0; }
+.tasks li.done a { text-decoration: line-through; color: #777; }
+.priority { margin-left: auto; }

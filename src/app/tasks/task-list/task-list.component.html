@@ -1,0 +1,30 @@
+<form class="add" (ngSubmit)="add()">
+  <input name="title" placeholder="New task" [(ngModel)]="newTitle" aria-label="New task title" />
+  <select name="priority" [(ngModel)]="newPriority" aria-label="Priority">
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+  </select>
+  <button type="submit" [disabled]="!newTitle.trim()">Add</button>
+</form>
+
+<nav class="filters">
+  <button *ngFor="let f of filters" type="button" [class.active]="f === filter" (click)="setFilter(f)">{{ f }}</button>
+</nav>
+
+<ng-container *ngIf="visibleTasks$ | async as tasks">
+  <ul *ngIf="tasks.length; else empty" class="tasks">
+    <li *ngFor="let task of tasks; trackBy: trackById" [class.done]="task.done">
+      <input type="checkbox" [checked]="task.done" (change)="toggle(task)" [attr.aria-label]="'Toggle ' + task.title" />
+      <a [routerLink]="[task.id]">{{ task.title }}</a>
+      <span class="priority" [ngSwitch]="task.priority">
+        <strong *ngSwitchCase="'high'">{{ task.priority | priorityLabel }}</strong>
+        <em *ngSwitchCase="'low'">{{ task.priority | priorityLabel }}</em>
+        <span *ngSwitchDefault>{{ task.priority | priorityLabel }}</span>
+      </span>
+      <button type="button" (click)="remove(task)" [attr.aria-label]="'Remove ' + task.title">×</button>
+    </li>
+  </ul>
+</ng-container>
+
+<ng-template #empty><p class="empty">No tasks here.</p></ng-template>
