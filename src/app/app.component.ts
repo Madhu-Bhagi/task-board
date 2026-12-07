@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TaskService } from './core/task.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-root',
@@ -9,7 +10,8 @@ import { TaskService } from './core/task.service';
 })
 export class AppComponent {
   title = 'Task Board';
-  openCount$ = this.taskService.openCount$;
+  
+  openCount = toSignal(this.taskService.openCount$ , {initialValue:0});
 
   constructor(private taskService: TaskService) {}
 }
