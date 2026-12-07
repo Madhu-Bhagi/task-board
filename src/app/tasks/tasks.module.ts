@@ -6,7 +6,6 @@ import { TaskListComponent } from './task-list/task-list.component';
 import { TaskDetailComponent } from './task-detail/task-detail.component';
 
 @NgModule({
-  declarations: [TaskListComponent, TaskDetailComponent],
-  imports: [SharedModule, FormsModule, TasksRoutingModule],
+    imports: [SharedModule, FormsModule, TasksRoutingModule, TaskListComponent, TaskDetailComponent],
 })
 export class TasksModule {}

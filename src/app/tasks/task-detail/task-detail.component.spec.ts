@@ -9,8 +9,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 
 function setup(id: string) {
   TestBed.configureTestingModule({
-    declarations: [TaskDetailComponent],
-    imports: [RouterTestingModule, SharedModule],
+    imports: [RouterTestingModule, SharedModule, TaskDetailComponent],
     providers: [{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 });
   const fixture = TestBed.createComponent(TaskDetailComponent);

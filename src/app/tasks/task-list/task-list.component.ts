@@ -2,12 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { Observable, combineLatest, BehaviorSubject, map } from 'rxjs';
 import { Priority, Task, TaskFilter } from '../../core/task.model';
 import { TaskService } from '../../core/task.service';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { AsyncPipe } from '@angular/common';
+import { PriorityLabelPipe } from '../../shared/priority-label.pipe';
 
 @Component({
     selector: 'app-task-list',
     templateUrl: './task-list.component.html',
     styleUrls: ['./task-list.component.css'],
-    standalone: false
+    imports: [FormsModule, RouterLink, AsyncPipe, PriorityLabelPipe]
 })
 export class TaskListComponent implements OnInit {
   readonly filters: TaskFilter[] = ['all', 'open', 'done'];

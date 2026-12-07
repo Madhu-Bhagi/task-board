@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { PriorityLabelPipe } from './priority-label.pipe';
 
 @NgModule({
-  declarations: [PriorityLabelPipe],
-  imports: [CommonModule],
-  exports: [CommonModule, PriorityLabelPipe],
+    imports: [CommonModule, PriorityLabelPipe],
+    exports: [CommonModule, PriorityLabelPipe],
 })
 export class SharedModule {}

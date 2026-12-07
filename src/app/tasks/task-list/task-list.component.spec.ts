@@ -12,8 +12,7 @@ describe('TaskListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [TaskListComponent],
-    imports: [RouterTestingModule, FormsModule, SharedModule],
+    imports: [RouterTestingModule, FormsModule, SharedModule, TaskListComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
     fixture = TestBed.createComponent(TaskListComponent);

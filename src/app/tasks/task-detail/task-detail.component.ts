@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Observable, switchMap } from 'rxjs';
 import { Task } from '../../core/task.model';
 import { TaskService } from '../../core/task.service';
+import { AsyncPipe } from '@angular/common';
+import { PriorityLabelPipe } from '../../shared/priority-label.pipe';
 
 @Component({
     selector: 'app-task-detail',
     templateUrl: './task-detail.component.html',
-    standalone: false
+    imports: [RouterLink, AsyncPipe, PriorityLabelPipe]
 })
 export class TaskDetailComponent implements OnInit {
   task$!: Observable<Task | undefined>;
