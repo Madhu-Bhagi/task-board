@@ -1,7 +1,8 @@
-<ng-container *ngIf="task$ | async as task; else missing">
+@if (task$ | async; as task) {
   <h2>{{ task.title }}</h2>
   <p>Priority: {{ task.priority | priorityLabel }}</p>
   <p>Status: {{ task.done ? 'Done' : 'Open' }}</p>
-</ng-container>
-<ng-template #missing><p class="missing">Task not found.</p></ng-template>
+} @else {
+  <p class="missing">Task not found.</p>
+}
 <a routerLink="/tasks">Back to tasks</a>

@@ -9,22 +9,37 @@
 </form>
 
 <nav class="filters">
-  <button type="button" *ngFor="let f of filters" [class.active]="f === filter" (click)="setFilter(f)">{{ f }}</button>
+  @for (f of filters; track f) {
+    <button type="button" [class.active]="f === filter" (click)="setFilter(f)">{{ f }}</button>
+  }
 </nav>
 
-<ng-container *ngIf="visibleTasks$ | async as tasks">
-  <ul class="tasks" *ngIf="tasks.length; else empty">
-    <li *ngFor="let task of tasks; trackBy: trackById" [class.done]="task.done">
-      <input type="checkbox" [checked]="task.done" (change)="toggle(task)" [attr.aria-label]="'Toggle ' + task.title" />
-      <a [routerLink]="[task.id]">{{ task.title }}</a>
-      <span class="priority" [ngSwitch]="task.priority">
-        <strong *ngSwitchCase="'high'">{{ task.priority | priorityLabel }}</strong>
-        <em *ngSwitchCase="'low'">{{ task.priority | priorityLabel }}</em>
-        <span *ngSwitchDefault>{{ task.priority | priorityLabel }}</span>
-      </span>
-      <button type="button" (click)="remove(task)" [attr.aria-label]="'Remove ' + task.title">×</button>
-    </li>
-  </ul>
-</ng-container>
+@if (visibleTasks$ | async; as tasks) {
+  @if (tasks.length) {
+    <ul class="tasks">
+      @for (task of tasks; track trackById($index, task)) {
+        <li [class.done]="task.done">
+          <input type="checkbox" [checked]="task.done" (change)="toggle(task)" [attr.aria-label]="'Toggle ' + task.title" />
+          <a [routerLink]="[task.id]">{{ task.title }}</a>
+          <span class="priority">
+            @switch (task.priority) {
+              @case ('high') {
+                <strong>{{ task.priority | priorityLabel }}</strong>
+              }
+              @case ('low') {
+                <em>{{ task.priority | priorityLabel }}</em>
+              }
+              @default {
+                <span>{{ task.priority | priorityLabel }}</span>
+              }
+            }
+          </span>
+          <button type="button" (click)="remove(task)" [attr.aria-label]="'Remove ' + task.title">×</button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">No tasks here.</p>
+  }
+}
 
-<ng-template #empty><p class="empty">No tasks here.</p></ng-template>

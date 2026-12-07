@@ -1,6 +1,8 @@
 <header>
   <h1>{{ title }}</h1>
-  <span class="count" *ngIf="openCount$ | async as count">{{ count }} open</span>
+  @if (openCount$ | async; as count) {
+    <span class="count">{{ count }} open</span>
+  }
 </header>
 <main>
   <router-outlet></router-outlet>
