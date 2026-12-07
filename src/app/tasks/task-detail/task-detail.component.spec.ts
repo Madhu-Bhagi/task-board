@@ -1,15 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { of } from 'rxjs';
-import { SharedModule } from '../../shared/shared.module';
 import { TaskDetailComponent } from './task-detail.component';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 function setup(id: string) {
   TestBed.configureTestingModule({
-    imports: [RouterTestingModule, SharedModule, TaskDetailComponent],
+    imports: [TaskDetailComponent],
     providers: [{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 });
   const fixture = TestBed.createComponent(TaskDetailComponent);

@@ -1,8 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 import { FormsModule } from '@angular/forms';
-import { SharedModule } from '../../shared/shared.module';
 import { TaskListComponent } from './task-list.component';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
@@ -12,7 +10,7 @@ describe('TaskListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [RouterTestingModule, FormsModule, SharedModule, TaskListComponent],
+    imports: [ FormsModule, TaskListComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
     fixture = TestBed.createComponent(TaskListComponent);
