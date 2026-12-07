@@ -3,10 +3,7 @@ import { Priority } from '../core/task.model';
 
 const LABELS: Record<Priority, string> = { low: 'Low', medium: 'Medium', high: 'High!' };
 
-@Pipe({
-    name: 'priorityLabel',
-    standalone: false
-})
+@Pipe({ name: 'priorityLabel' })
 export class PriorityLabelPipe implements PipeTransform {
   transform(value: Priority): string {
     return LABELS[value] ?? value;
