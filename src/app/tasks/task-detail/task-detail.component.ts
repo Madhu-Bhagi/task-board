@@ -5,8 +5,9 @@ import { Task } from '../../core/task.model';
 import { TaskService } from '../../core/task.service';
 
 @Component({
-  selector: 'app-task-detail',
-  templateUrl: './task-detail.component.html',
+    selector: 'app-task-detail',
+    templateUrl: './task-detail.component.html',
+    standalone: false
 })
 export class TaskDetailComponent implements OnInit {
   task$!: Observable<Task | undefined>;
