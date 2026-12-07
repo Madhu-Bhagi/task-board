@@ -6,7 +6,8 @@ import { TaskService } from '../../core/task.service';
 @Component({
     selector: 'app-task-list',
     templateUrl: './task-list.component.html',
-    styleUrls: ['./task-list.component.css']
+    styleUrls: ['./task-list.component.css'],
+    standalone: false
 })
 export class TaskListComponent implements OnInit {
   readonly filters: TaskFilter[] = ['all', 'open', 'done'];
