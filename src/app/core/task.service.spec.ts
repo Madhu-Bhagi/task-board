@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { firstValueFrom } from 'rxjs';
 import { TaskService } from './task.service';
 import { Task } from './task.model';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 const SEED: Task[] = [
   { id: 1, title: 'A', priority: 'high', done: false },
@@ -14,7 +15,7 @@ describe('TaskService', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [HttpClientTestingModule] });
+    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()] });
     service = TestBed.inject(TaskService);
     http = TestBed.inject(HttpTestingController);
     service.load();

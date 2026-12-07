@@ -1,17 +1,18 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { of } from 'rxjs';
 import { SharedModule } from '../../shared/shared.module';
 import { TaskDetailComponent } from './task-detail.component';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 function setup(id: string) {
   TestBed.configureTestingModule({
-    imports: [HttpClientTestingModule, RouterTestingModule, SharedModule],
     declarations: [TaskDetailComponent],
-    providers: [{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } }],
-  });
+    imports: [RouterTestingModule, SharedModule],
+    providers: [{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
   const fixture = TestBed.createComponent(TaskDetailComponent);
   fixture.detectChanges();
   TestBed.inject(HttpTestingController).expectOne('assets/tasks.json').flush([
