@@ -1,40 +1,32 @@
-import { Component, OnInit } from '@angular/core';
-import { Observable, combineLatest, BehaviorSubject, map } from 'rxjs';
+import { Component, computed, signal } from '@angular/core';
 import { Priority, Task, TaskFilter } from '../../core/task.model';
 import { TaskService } from '../../core/task.service';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AsyncPipe } from '@angular/common';
 import { PriorityLabelPipe } from '../../shared/priority-label.pipe';
 
 @Component({
     selector: 'app-task-list',
     templateUrl: './task-list.component.html',
     styleUrls: ['./task-list.component.css'],
-    imports: [FormsModule, RouterLink, AsyncPipe, PriorityLabelPipe]
+    imports: [FormsModule, RouterLink, PriorityLabelPipe]
 })
-export class TaskListComponent implements OnInit {
+export class TaskListComponent {
   readonly filters: TaskFilter[] = ['all', 'open', 'done'];
-  private readonly filter$ = new BehaviorSubject<TaskFilter>('all');
-  filter: TaskFilter = 'all';
+  readonly filter = signal<TaskFilter>('all');
   newTitle = '';
   newPriority: Priority = 'medium';
-  visibleTasks$!: Observable<Task[]>;
+  readonly visibleTasks = computed(() => {
+    const filter = this.filter();
+    return this.taskService.tasks().filter(t => (filter === 'all' ? true : filter === 'done' ? t.done : !t.done));
+  });
 
-  constructor(private taskService: TaskService) {}
-
-  ngOnInit(): void {
+  constructor(private taskService: TaskService) {
     this.taskService.load();
-    this.visibleTasks$ = combineLatest([this.taskService.tasks$, this.filter$]).pipe(
-      map(([tasks, filter]) =>
-        tasks.filter(t => (filter === 'all' ? true : filter === 'done' ? t.done : !t.done)),
-      ),
-    );
   }
 
   setFilter(filter: TaskFilter): void {
-    this.filter = filter;
-    this.filter$.next(filter);
+    this.filter.set(filter);
   }
 
   add(): void {

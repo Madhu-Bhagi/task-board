@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { TaskDetailComponent } from './task-detail.component';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -8,7 +8,9 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 function setup(id: string) {
   TestBed.configureTestingModule({
     imports: [TaskDetailComponent],
-    providers: [{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [
+      provideRouter([]),
+      { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 });
   const fixture = TestBed.createComponent(TaskDetailComponent);
   fixture.detectChanges();

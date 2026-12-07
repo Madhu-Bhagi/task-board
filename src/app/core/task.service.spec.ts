@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { firstValueFrom } from 'rxjs';
 import { TaskService } from './task.service';
 import { Task } from './task.model';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -24,26 +23,26 @@ describe('TaskService', () => {
 
   afterEach(() => http.verify());
 
-  it('loads tasks once', async () => {
+  it('loads tasks once', () => {
     service.load();
     http.expectNone('assets/tasks.json');
-    expect((await firstValueFrom(service.tasks$)).length).toBe(2);
+    expect(service.tasks().length).toBe(2);
   });
 
-  it('counts open tasks', async () => {
-    expect(await firstValueFrom(service.openCount$)).toBe(1);
+  it('counts open tasks', () => {
+    expect(service.openCount()).toBe(1);
   });
 
-  it('adds with the next id', async () => {
+  it('adds with the next id', () => {
     service.add('C', 'medium');
-    const tasks = await firstValueFrom(service.tasks$);
-    expect(tasks[2]).toEqual({ id: 3, title: 'C', priority: 'medium', done: false });
+    expect(service.tasks()[2]).toEqual({ id: 3, title: 'C', priority: 'medium', done: false });
   });
 
-  it('toggles and removes', async () => {
+  it('toggles and removes', () => {
+    const task = service.getById(1);
     service.toggle(1);
-    expect((await firstValueFrom(service.getById(1)))?.done).toBeTrue();
+    expect(task()?.done).toBeTrue();
     service.remove(1);
-    expect(await firstValueFrom(service.getById(1))).toBeUndefined();
+    expect(task()).toBeUndefined();
   });
 });

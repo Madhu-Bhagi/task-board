@@ -10,36 +10,34 @@
 
 <nav class="filters">
   @for (f of filters; track f) {
-    <button type="button" [class.active]="f === filter" (click)="setFilter(f)">{{ f }}</button>
+    <button type="button" [class.active]="f === filter()" (click)="setFilter(f)">{{ f }}</button>
   }
 </nav>
 
-@if (visibleTasks$ | async; as tasks) {
-  @if (tasks.length) {
-    <ul class="tasks">
-      @for (task of tasks; track trackById($index, task)) {
-        <li [class.done]="task.done">
-          <input type="checkbox" [checked]="task.done" (change)="toggle(task)" [attr.aria-label]="'Toggle ' + task.title" />
-          <a [routerLink]="[task.id]">{{ task.title }}</a>
-          <span class="priority">
-            @switch (task.priority) {
-              @case ('high') {
-                <strong>{{ task.priority | priorityLabel }}</strong>
-              }
-              @case ('low') {
-                <em>{{ task.priority | priorityLabel }}</em>
-              }
-              @default {
-                <span>{{ task.priority | priorityLabel }}</span>
-              }
+@let tasks = visibleTasks();
+@if (tasks.length) {
+  <ul class="tasks">
+    @for (task of tasks; track trackById($index, task)) {
+      <li [class.done]="task.done">
+        <input type="checkbox" [checked]="task.done" (change)="toggle(task)" [attr.aria-label]="'Toggle ' + task.title" />
+        <a [routerLink]="[task.id]">{{ task.title }}</a>
+        <span class="priority">
+          @switch (task.priority) {
+            @case ('high') {
+              <strong>{{ task.priority | priorityLabel }}</strong>
             }
-          </span>
-          <button type="button" (click)="remove(task)" [attr.aria-label]="'Remove ' + task.title">×</button>
-        </li>
-      }
-    </ul>
-  } @else {
-    <p class="empty">No tasks here.</p>
-  }
+            @case ('low') {
+              <em>{{ task.priority | priorityLabel }}</em>
+            }
+            @default {
+              <span>{{ task.priority | priorityLabel }}</span>
+            }
+          }
+        </span>
+        <button type="button" (click)="remove(task)" [attr.aria-label]="'Remove ' + task.title">×</button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="empty">No tasks here.</p>
 }
-

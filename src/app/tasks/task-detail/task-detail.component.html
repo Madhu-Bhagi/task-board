@@ -1,4 +1,4 @@
-@if (task$ | async; as task) {
+@if (task(); as task) {
   <h2>{{ task.title }}</h2>
   <p>Priority: {{ task.priority | priorityLabel }}</p>
   <p>Status: {{ task.done ? 'Done' : 'Open' }}</p>
